@@ -6,14 +6,13 @@ fn main() {
     let index = rng.random_range(0..guess_list.len());
 
     let random_fruit = guess_list[index];
-    println!("Random fruit: {}", random_fruit);
-    let mut input = String::new();
     loop {
+        let mut input = String::new();
         match io::stdin().read_line(&mut input) {
             Ok(_) => {
                 let fruit_selected = input.trim().to_lowercase();
                 println!("You selected: {}", fruit_selected);
-                if !guess_list.contains(&&fruit_selected.as_str()) {
+                if !guess_list.contains(&fruit_selected.as_str()) {
                     println!("Invalid fruit selected");
                     continue;
                 }
@@ -21,7 +20,7 @@ fn main() {
                     println!("You guessed it right!");
                     break;
                 } else {
-                    println!("Retry! The correct fruit was: {}", random_fruit);
+                    println!("Retry!");
                 }
             }
             Err(_) => {
